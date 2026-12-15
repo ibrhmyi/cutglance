@@ -46,7 +46,7 @@ def fit(width, height):
 def difference(prev, frame):
     changed = [i for i, (a, b) in enumerate(zip(prev, frame)) if abs(a - b) > 16]
     ratio = len(changed) / len(frame)
-    if ratio < .004:
+    if ratio < .006:
         return None
     event = {'change': round(ratio, 4)}
     if ratio <= .5:
