@@ -1,0 +1,6 @@
+{
+  "events": ["128 payments imported", "6 duplicates found", "Balance matched", "Report exported"],
+  "A": {"picks": [14, 49, 78, 111], "problems": {"static": [22, 30], "spinner": [35, 49], "tiny_ledger": [88, 101]}},
+  "B": {"picks": [10, 37, 69, 108], "problems": {"music_masks_speech": [54, 64], "export_vs_connect_bank": [86, 89]}},
+  "C": {"picks": [18, 47, 81, 114], "problems": {}}
+}
