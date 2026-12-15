@@ -9,3 +9,14 @@
 - Use synthetic bank data for repeatable before/after results. B includes captions of the spoken words so a text-and-vision host can assess speech alignment. This bypasses speech recognition.
 - Request separate agents with GPT-6.3 Astra to prevent cross-video hints. Record the actual host.
 - Use native HTML with an embedded video and controls so the report can open entirely offline.
+- Analyze a 720p, 12 fps preview so the same normalized coordinates work for portrait videos and the offline report stays portable. Decode full resolution again for the cut.
+- Compare 160×90 luma frames twice per second. Ignore differences under 17 levels and fewer than 0.6% changed pixels. Above half the frame or a broad bounding box, a crop would lose context.
+- Cap sheets at 60 images. Prioritize distinct large changes, then measured intervals, timed speech and coverage between changes to catch holds and missed context.
+- Flag six seconds of stillness or near-silence and three seconds of sustained momentary EBU R128 loudness at or above −16 LUFS. These are prompts for inspection. Separate source levels cannot be recovered from a mixed track.
+- Read embedded timed subtitles when available. Require an installed whisper-cli and a user-specified local weights path to prevent downloads during transcription.
+- A reviewer on clean footage turned holds into five problems in the first trial. Require direct obstacles and group repeated instances to reduce false positives.
+- Require a sampled or measured timestamp and lexical evidence anchors. Blindly revalidating the five second-round JSON files with the stricter publisher retained the same notes. Semantic accuracy still needs a reviewer.
+- Use a 45-second budget split across chronological picks. Limit lead-in and bound clips at known obstacles and adjacent picks to keep the spinner out of the edit.
+- Burn captions with drawtext text files and expansion disabled. Quotes and percent signs from the model then remain literal.
+- Stage the export and publish with exclusive same-filesystem links so a concurrent run cannot overwrite another review or its input.
+- Keep interactive previews in source coordinates so reviewers can see what surrounds each proposed crop. The file export uses measured crops. Preview edits last until reload.

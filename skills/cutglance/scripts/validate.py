@@ -22,7 +22,15 @@ def evidence_ok(text):
                   'nice moment there here change changed text too confusing clear unclear '
                   'something happens product feature button gets viewer loading slow '
                   'more faster make better keep drop should very interface ui')
-    return len(text) >= 16 and len(words(text) - vague) >= 2
+    anchors = words('pointer cursor spinner bar bars chart panel card left right top bottom '
+                    'above below under beside behind over middle corner header footer '
+                    'sidebar dialog rows button link menu logo heading title field panel '
+                    'terminal window table tab red green blue orange white black yellow '
+                    'purple gray amber pink icon label file counter timer graph '
+                    'narrator narration voice music loudness silence speech volume')
+    tokens = words(text)
+    has_detail = re.search(r'\d|[“"‘][^”"’]{2,}[”"’]', text) or tokens & anchors
+    return bool(has_detail) and len(text) >= 16 and len(tokens - vague) >= 2
 
 
 def valid_time(t, duration):
@@ -32,8 +40,8 @@ def valid_time(t, duration):
 def validate(data, review):
     if not isinstance(data, list):
         raise ValueError('Expected a JSON array')
-    times = {frame['at'] for frame in review['frames']}
-    times.update(item['at'] for item in review['findings'])
+    frames = {frame['at'] for frame in review['frames']}
+    times = frames | {item['at'] for item in review['findings']}
     notes = []
     seen = set()
     for raw in data:
@@ -51,7 +59,7 @@ def validate(data, review):
         note = dict(kind=kind, at=at, evidence=evidence, reason=reason)
         if kind == 'pick':
             caption = clean(raw.get('caption'), 52)
-            if not caption or at not in {frame['at'] for frame in review['frames']}:
+            if not caption or at not in frames:
                 continue
             note['caption'] = caption
             note['transition'] = raw.get('transition') is True

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cutglance · Demo review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202322;--paper:#f7f6f1;--line:#d8d9d1;--muted:#60625d;--amber:#c74117;--green:#12694e;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif}
+header,main{max-width:1670px;margin:auto;padding:0 4vw}
+header,.row,.tools,.brand,.summary{display:flex;align-items:center;gap:14px}
+header,.row,.summary{justify-content:space-between}
+header{height:85px;border-bottom:1px solid var(--line)}
+.brand{font-size:26px;font-weight:700;letter-spacing:-1.4px}
+.mark{width:33px;height:27px;background:linear-gradient(90deg,var(--amber) 26%,transparent 26% 37%,var(--amber) 37% 63%,transparent 63% 74%,var(--amber) 74%);transform:skew(-18deg)}
+.mono,time,.tag{font:600 13px var(--mono);color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:4vw;margin-top:36px;margin-bottom:48px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.15;letter-spacing:-1.4px;font-size:clamp(26px,2.2vw,38px);overflow-wrap:anywhere}
+h2{font-size:28px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid #1755b6;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+#status{font-size:14px;color:var(--muted);margin:6px 0 21px}
+#stage{position:relative;background:#171918;border-radius:12px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9}
+#caption{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);background:#111819ee;color:white;padding:6px 12px;font-weight:600;font-size:clamp(12px,1.4vw,24px);text-align:center;width:max-content;max-width:95%;pointer-events:none}
+#caption:empty{display:none}
+.summary{margin-top:22px}
+#play{background:var(--ink);color:white;border-radius:9px;padding:13px 21px;font-weight:bold;white-space:nowrap}
+#play:hover{background:var(--green)}
+#total{font:600 15px var(--mono)}
+#track{position:relative;height:54px;background:repeating-linear-gradient(90deg,#e6e6df 0 1px,transparent 1px 2.5%);margin:21px 0 6px;border-block:1px solid var(--line)}
+.clip,.tick,#head{position:absolute;border-radius:3px}
+.clip{top:6px;bottom:6px;background:#c7e6d6;border:1px solid #67aa8d;min-width:3px}
+.clip.dropped{background:#deded6;border:1px dashed #aaa}
+.tick{bottom:0;height:15px;background:var(--amber);width:5px}
+.clip:hover,.tick:hover{filter:brightness(.82)}
+#head{top:-3px;bottom:-3px;background:#181818;width:2px;pointer-events:none}
+#source{align-self:start;position:sticky;top:16px}
+.hint{font-size:14px;color:var(--muted);margin:17px 0}
+.tools{gap:6px;margin:18px 0;flex-wrap:wrap}
+.tools button,.toggle{padding:7px 12px;border:1px solid var(--line);border-radius:24px;font-size:14px;font-weight:600}
+.tools button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#list{overflow:auto;max-height:calc(100vh - 240px);padding:0 10px 5px 0;scrollbar-width:thin}
+article{padding:19px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+article .row{gap:9px;justify-content:flex-start}
+.jump{display:block;width:100%;padding:10px 0 0}
+.jump:hover strong,time:hover{text-decoration:underline}
+strong{font-size:19px;line-height:1.3;letter-spacing:-.4px;display:block}
+.reason,.evidence{display:block;margin-top:6px}
+.evidence{font-size:14px;color:var(--muted)}
+.tag{text-transform:uppercase;font-size:12px;letter-spacing:.8px}
+.pick .tag,.toggle[aria-pressed=true]{color:var(--green)}
+.problem .tag{color:var(--amber)}
+.toggle{margin-left:auto;padding:4px 11px}
+.toggle[aria-pressed=true]{border-color:#aacdba;background:#dbefe4}
+time{color:var(--ink);font-size:15px}
+@media(min-width:901px) and (max-height:920px){
+ header{height:63px}main{margin-top:21px;margin-bottom:12px}
+ #status{margin-bottom:12px}.summary{margin-top:12px}#track{height:42px;margin-top:12px}
+ #list{max-height:calc(100vh - 195px)}.hint{margin:8px 0}
+}
+@media(max-width:900px){
+ header{height:66px}main{display:block;margin-top:24px}#source{position:static}#list{max-height:none;padding:0}
+ aside{margin-top:32px}.summary{flex-wrap:wrap}#play{padding:10px 14px}.mono{font-size:11px}.brand{font-size:22px}
+}
+</style>
+<header><div class="brand"><span class="mark"></span>Cutglance</div><span class="mono">DEMO REVIEW</span></header>
+<main>
+<section id="source">
+<h1 id="name"></h1><p id="status"></p>
+<div id="stage"><video id="video" controls playsinline preload="auto" src="data:video/mp4;base64,@@VIDEO@@"></video><div id="caption"></div></div>
+<div id="edit">
+<div class="summary"><button id="play">▶ &nbsp; Play this cut</button><span id="total" aria-live="polite"></span></div>
+<div id="track"></div>
+<div class="row mono"><span id="position"></span><span id="length"></span></div>
+<p class="hint">Keep or drop moments to preview a new sequence. The exported MP4 keeps the original picks and zooms.</p>
+</div>
+</section>
+<aside>
+<h2>Review notes</h2>
+<div class="tools" id="filters"></div>
+<div id="list"></div>
+</aside>
+</main>
+<script>
+const data = @@DATA@@
+const get = id => document.getElementById(id)
+const video = get('video')
+const picks = data.items.filter(n => n.kind === 'pick')
+const issues = data.items.filter(n => n.kind === 'problem')
+const measured = data.items.filter(n => !['problem','pick'].includes(n.kind))
+const kept = new Set(picks)
+let sequence = []
+let current = 0
+const playLabel = get('play').textContent
+const clock = t => [Math.floor(t/60), Math.floor(t%60)].map(n => String(n).padStart(2,'0')).join(':')
+const stamp = t => clock(t) + (t%1 ? (t%1).toFixed(2).slice(1) : '')
+const percent = t => (100*t/data.duration) + '%'
+function append(parent, tag, text, cls) {
+  const el = document.createElement(tag)
+  if (text) el.textContent = text
+  if (cls) el.className = cls
+  parent.append(el)
+  return el
+}
+function stop() {
+  if (sequence.length) video.pause()
+  sequence = []
+  get('caption').textContent = ''
+  get('play').textContent = playLabel
+}
+function jump(t) {
+  stop()
+  video.pause()
+  video.currentTime = t
+  if (innerWidth <= 900) get('stage').scrollIntoView({block:'center'})
+}
+function refresh() {
+  const seconds = [...kept].reduce((v,n) => v+n.stop-n.start,0)
+  get('total').textContent = kept.size + ' kept · ' + clock(Math.round(seconds))
+  get('play').disabled = !kept.size
+  for (const n of picks) {
+    n.marker.classList.toggle('dropped', !kept.has(n))
+    n.toggle.textContent = kept.has(n) ? '✓ Keep' : 'Drop'
+    n.toggle.setAttribute('aria-pressed', kept.has(n))
+  }
+}
+function next() {
+  const n = sequence[current]
+  if (!n) return stop()
+  video.currentTime = n.start
+  get('caption').textContent = n.caption
+  video.play().catch(err => { if (err.name !== 'AbortError') stop() })
+}
+get('play').onclick = () => {
+  if (sequence.length) return stop()
+  sequence = picks.filter(n => kept.has(n))
+  current = 0
+  get('play').textContent = '■  Stop preview'
+  next()
+}
+function update() {
+  get('position').textContent = clock(video.currentTime)
+  head.style.left = percent(video.currentTime)
+  if (!sequence.length || video.seeking || video.paused) return
+  if (video.currentTime >= sequence[current].stop) {
+    current++
+    next()
+  }
+}
+function frame() {
+  update()
+  if (!video.paused) requestAnimationFrame(frame)
+}
+video.onplay = frame
+video.ontimeupdate = update
+video.onended = stop
+get('name').textContent = data.name
+get('status').textContent = data.status
+get('length').textContent = clock(data.duration)
+get('edit').hidden = picks.length === 0
+for (const n of data.items) {
+  const item = append(get('list'),'article','',n.kind)
+  n.element = item
+  const row = append(item,'div','','row')
+  const time = append(row,'button')
+  append(time,'time',stamp(n.at))
+  time.onclick = () => jump(n.at)
+  const pick = n.kind === 'pick'
+  const issue = n.kind === 'problem'
+  append(row,'span',pick ? 'Highlight' : issue ? 'Viewer issue' : 'Measured','tag')
+  if (pick || issue) {
+    const mark = append(get('track'),'button','',pick ? 'clip' : 'tick')
+    mark.style.left = percent(pick ? n.start : n.at)
+    if (pick) mark.style.width = percent(n.stop-n.start)
+    mark.title = stamp(n.at) + ' · ' + (n.caption || n.reason)
+    mark.setAttribute('aria-label',mark.title)
+    mark.onclick = time.onclick
+    n.marker = mark
+  }
+  if (pick) {
+    n.toggle = append(row,'button','','toggle')
+    n.toggle.setAttribute('aria-label','Keep ' + n.caption)
+    n.toggle.onclick = () => {
+      stop()
+      if (kept.has(n)) kept.delete(n)
+      else kept.add(n)
+      refresh()
+    }
+  }
+  const note = append(item,'button','','jump')
+  note.onclick = time.onclick
+  append(note,'strong',n.caption || n.reason)
+  if (n.caption) append(note,'span',n.reason,'reason')
+  append(note,'span',n.evidence,'evidence')
+}
+const head = append(get('track'),'span')
+head.id = 'head'
+if (!data.items.length) get('list').textContent = 'No supported observations.'
+for (const [label,items] of [['All',data.items],['Picks',picks],['Issues',issues],['Measured',measured]]) {
+  if (!items.length) continue
+  const button = append(get('filters'),'button',label + ' ' + items.length)
+  button.setAttribute('aria-pressed',label === 'All')
+  button.onclick = () => {
+    for (const b of get('filters').children) b.setAttribute('aria-pressed',b === button)
+    for (const n of data.items) n.element.hidden = !items.includes(n)
+    get('list').scrollTop = 0
+  }
+}
+refresh()
+update()
+</script>
+</html>

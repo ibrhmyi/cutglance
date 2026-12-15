@@ -18,3 +18,5 @@ Pick the earliest frame revealing each distinct important result. Favor a comple
 Before saving, delete unsupported observations and check timestamps against review.json. If there's nothing to substantiate, write [].
 
 Use a high bar for problems. Keep up to four distinct obstacles with direct evidence. A readable result held on screen, a hovering pointer, or an unused next action is normal. Sparse sampling can miss clicks. Avoid inferring that a step was skipped. Omit pacing preferences and speculative improvements. Flag a wait when the video visibly stalls or the interface is busy. For readability, identify specific content that collapses at viewing size. Combine repeated instances of a single issue. A coherent walkthrough can have zero problems.
+
+Include an exact double-quoted label, number, color, spatial detail, concrete interface element or audio cue in every evidence field. The validator screens for these anchors.

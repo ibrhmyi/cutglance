@@ -180,6 +180,7 @@ def fingerprint(path):
 
 
 def scan(source):
+    original = fingerprint(source)
     duration, streams = probe(source)
     length = min(LIMIT, duration)
     audio = 'audio' in streams
@@ -198,7 +199,7 @@ def scan(source):
         info = dict(duration=length, trimmed=duration > LIMIT, audio=audio,
                     findings=findings, frames=frames, transcript=speech)
         (work/'review.json').write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding='utf8')
-        meta = dict(source=str(source), fingerprint=fingerprint(source), events=events)
+        meta = dict(source=str(source), fingerprint=original)
         (work/'local.json').write_text(json.dumps(meta), encoding='utf8')
         return work
     except BaseException:
