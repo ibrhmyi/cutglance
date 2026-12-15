@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Review a product demo in your own agent. See timestamped feedback and get a captioned cut.">
+<title>Cutglance — A second pair of eyes on your demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1480px;padding:0 5vw;background:#f7f6f1;color:#202322;font:18px/1.5 Arial,sans-serif}
+header,.brand,.line{display:flex;justify-content:space-between;align-items:center;gap:15px}
+header{padding:24px 0;border-bottom:1px solid #cecec5}
+.brand{font-size:28px;letter-spacing:-1.6px}
+i{width:35px;height:28px;background:linear-gradient(90deg,#c74117 26%,transparent 26% 37%,#c74117 37% 63%,transparent 63% 74%,#c74117 74%);transform:skew(-18deg)}
+a{color:inherit;text-underline-offset:4px}header a{font-size:16px;font-weight:bold}
+main{display:grid;grid-template-columns:1fr 1.08fr;gap:4vw;align-items:center;padding:6vw 0}
+h1{font:normal clamp(52px,5.35vw,86px)/.98 Georgia,serif;letter-spacing:-.055em;margin:0 0 26px}
+em{color:#ae3715}p{max-width:56ch;margin:0}
+figure{margin:0;min-width:0}img{display:block;width:100%;border-radius:10px;border:1px solid #bbbcb5}
+figcaption{margin-top:16px;font-size:15px;color:#575a53}
+.cta{display:inline-block;padding:15px 22px;border-radius:8px;background:#202322;color:white;text-decoration:none;font-weight:bold;margin-top:28px}
+.cta:hover,button:hover{background:#12694e;color:white}
+section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:34px 0;border-top:1px solid #cecec5}
+h2{font-size:24px;letter-spacing:-.7px;margin:0 0 12px}
+.line{font-size:16px;border-radius:9px;background:white;border:1px solid #d9d9d2;padding:14px;margin-bottom:12px}
+code{overflow-wrap:anywhere;font-size:15px}
+button{border:1px solid #ccc;background:inherit;color:inherit;padding:9px 12px;border-radius:6px;cursor:pointer}
+small{display:block;color:#575a53;font-size:15px}
+footer{padding:18px 0 40px;color:#575a53;font-size:15px}
+@media(max-width:900px){main,section{grid-template-columns:1fr;gap:34px}main{padding:46px 0}h1{font-size:clamp(46px,10vw,70px)}header a{font-size:14px}.brand{font-size:22px}}
+</style>
+<header><b class="brand"><i></i>Cutglance</b><a href="https://github.com/ibrhmyi/cutglance">View on GitHub ↗</a></header>
+<main>
+<div>
+<h1>Where did your demo <em>lose me?</em></h1>
+<p>Give your agent a screen recording. Get a first-time viewer’s notes, a timeline you can click through and a captioned cut aiming for 45 seconds.</p>
+<a class="cta" href="report.html">Open the sample report &nbsp; →</a>
+</div>
+<figure>
+<a href="report.html"><img src="sample.png" alt="Open Cutglance’s review of its own walkthrough"></a>
+<figcaption>We ran Cutglance on its own walkthrough. A Devin agent configured for GPT-6.3 Astra produced the sample by following the skill. The report and cut are unedited.</figcaption>
+</figure>
+</main>
+<section>
+<div><h2>Install the skill</h2>
+<div class="line"><code>DISABLE_TELEMETRY=1 npx skills add ibrhmyi/cutglance</code><button>Copy</button></div>
+<small>Use Node.js for installation. Processing needs Python 3.9+, FFmpeg and ffprobe.</small></div>
+<div><h2>Ask your agent</h2>
+<div class="line"><code>Review my demo video ./launch.mp4</code><button>Copy</button></div>
+<small>Open a fresh session with local file and image access. Try Codex on GPT-6.3 Astra. See the <a href="https://github.com/ibrhmyi/cutglance/blob/main/REPORT.md">test results</a> for host coverage.</small></div>
+</section>
+<section>
+<div><h2>What it can catch</h2><p>Local scripts flag still screens, silence and loud passages. Your agent looks for confusing actions and results worth keeping. It samples the first five minutes and can miss quick clicks. Without a transcript, it skips narration checks.</p></div>
+<div><h2>What your agent sees</h2><p>Your prompt, paths, tool output, up to 60 timestamped frames, measurements, any timed transcript and the notes go through your agent. The scripts run locally with no uploads or tracking. Your agent’s plan and privacy settings apply. The HTML includes a playable copy of the footage.</p></div>
+</section>
+<footer>Free and open source under MIT. &nbsp; <a href="https://github.com/ibrhmyi/cutglance/raw/main/launch/cut.mp4">Download the unedited cut</a></footer>
+<script>
+for (const button of document.querySelectorAll('button')) {
+  button.onclick = async () => {
+    const code = button.previousElementSibling
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      button.textContent = 'Copied'
+    } catch {
+      window.getSelection().selectAllChildren(code)
+      button.textContent = 'Selected'
+    }
+    setTimeout(() => button.textContent = 'Copy', 1800)
+  }
+}
+</script>
+</html>

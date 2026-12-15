@@ -20,3 +20,7 @@
 - Burn captions with drawtext text files and expansion disabled. Quotes and percent signs from the model then remain literal.
 - Stage the export and publish with exclusive same-filesystem links so a concurrent run cannot overwrite another review or its input.
 - Keep interactive previews in source coordinates so reviewers can see what surrounds each proposed crop. The file export uses measured crops. Preview edits last until reload.
+- Use a real terminal replay of the saved blind review for the raw demo because Codex execution wasn't available. The terminal identifies the replay. Verify the displayed report matches the live render byte for byte.
+- Keep the blind self-review and cut at their original bytes. Apply the feedback about early captions and the preview label to new exports so the sample retains a verifiable history.
+- Include a 240×240 logo with the requested gallery assets because [Product Hunt requires a logo](https://help.producthunt.com/en/articles/17834537-4-build-your-product-page).
+- Package Git history in a bundle so the owner can publish the initial ground-truth commit alongside the release. Include a source ZIP for direct inspection.
