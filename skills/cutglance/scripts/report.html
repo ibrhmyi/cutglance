@@ -120,7 +120,7 @@ function jump(t) {
 }
 function refresh() {
   const seconds = [...kept].reduce((v,n) => v+n.stop-n.start,0)
-  get('total').textContent = kept.size + ' kept · ' + clock(Math.round(seconds))
+  get('total').textContent = (kept.size < picks.length ? 'Preview only · ' : '') + kept.size + ' kept · ' + clock(Math.round(seconds))
   get('play').disabled = !kept.size
   for (const n of picks) {
     n.marker.classList.toggle('dropped', !kept.has(n))
@@ -132,7 +132,7 @@ function next() {
   const n = sequence[current]
   if (!n) return stop()
   video.currentTime = n.start
-  get('caption').textContent = n.caption
+  get('caption').textContent = ''
   video.play().catch(err => { if (err.name !== 'AbortError') stop() })
 }
 get('play').onclick = () => {
@@ -146,7 +146,10 @@ function update() {
   get('position').textContent = clock(video.currentTime)
   head.style.left = percent(video.currentTime)
   if (!sequence.length || video.seeking || video.paused) return
-  if (video.currentTime >= sequence[current].stop) {
+  const note = sequence[current]
+  const caption = video.currentTime >= note.at ? note.caption : ''
+  if (get('caption').textContent !== caption) get('caption').textContent = caption
+  if (video.currentTime >= note.stop) {
     current++
     next()
   }

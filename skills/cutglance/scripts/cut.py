@@ -24,7 +24,7 @@ def plan(notes, review):
                 right = min(right, issue['at'])
             elif issue.get('end', duration+1) <= at:
                 left = max(left, issue['end'])
-        start = max(left, min(at - min(1.25, target/4), right - target))
+        start = max(left, at - min(1.25, target/4))
         pick['start'] = round(start, 3)
         pick['stop'] = round(min(start + target, right), 3)
         if boxes.get(at) and not pick['transition']:
@@ -50,11 +50,12 @@ def render(source, stage, picks, audio):
         filters = ['fps=30', fit(1920, 1080)]
         if 'crop' in pick:
             filters += ['crop=' + ':'.join(map(str, pick['crop'])), 'scale=1920:1080']
+        delay = pick['at'] - pick['start']
         size = min(56, 2100 // len(pick['caption']))
         filters += ['setsar=1', 'format=yuv420p',
                     f'drawtext=textfile={caption}:expansion=none:font=Sans:fontsize={size}:'
                     'fontcolor=white:box=1:boxcolor=0x111819@0.93:boxborderw=22:'
-                    'x=(w-text_w)/2:y=h-105-text_h/2']
+                    f"x=(w-text_w)/2:y=h-105-text_h/2:enable='gte(t,{delay:.3f})'"]
         name = f'part{i}.mp4'
         duration = pick['stop'] - pick['start']
         cmd = ['ffmpeg', '-v', 'error', '-nostdin', '-protocol_whitelist', 'file',
