@@ -1,7 +1,7 @@
 # Decisions
 
 - Cutglance suggests a quick editorial review. Two December 15, 2026 web searches for “Cutglance” with demo review and software video editor terms surfaced no matching product in this space.
-- GitHub's integration denied createRepository. Use the requested local Git fallback and document the owner's push and Pages steps.
+- GitHub's integration denied createRepository. The owner then created the public repository through Devin. Preserve the generated initial commit and the local blind evaluation history together.
 - Follow the [Agent Skills specification](https://agentskills.io/specification) with a matching lowercase directory and name, YAML description, short instructions and relative scripts and references. Keep media outside the installed tree.
 - [Codex](https://developers.openai.com/codex/skills/) scans project .agents/skills up to the repo root and ~/.agents/skills. It sees descriptions before loading instructions, so include the natural demo prompt in the trigger.
 - [CLI reference](https://developers.openai.com/codex/cli/reference/) documents --image. The [prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) describes view_image for local files. I found no documented general audio-file attachment in the CLI reference. Use images, levels and timed text without assuming audio input.

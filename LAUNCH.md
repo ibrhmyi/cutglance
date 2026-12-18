@@ -2,21 +2,10 @@
 
 Schedule by **Thursday, December 17 at 11:59 PM Pacific**. Allow time for external processing. Product Hunt says a fresh YouTube upload may take [up to about 12 hours](https://help.producthunt.com/en/articles/11869741-youtube-link-troubleshooting) to work in the gallery.
 
-## Publish the repository and sample first
-
-The GitHub integration denied repository creation. These are the intended URLs. Publish before pasting them into Product Hunt. Use the supplied Git bundle with Git and a GitHub CLI already authorized for ibrhmyi.
-
-~~~sh
-git clone --branch main cutglance.bundle cutglance
-cd cutglance
-git remote remove origin
-gh repo create ibrhmyi/cutglance --public --source=. --remote=origin --push
-~~~
-
-If working in the original local checkout, run just the last command from its root. The ZIP also contains a plain source snapshot. If using that copy, initialize it with `git init -b main`, `git add .` and `git commit -m "Release Cutglance"` first. Prefer the bundle to preserve the pre-test criteria commit.
+## Check the public repository and sample
 
 1. Open [Actions](https://github.com/ibrhmyi/cutglance/actions) and check that **Local review** passes on main. The local test command is `python3 -m unittest discover -s tests -v`.
-2. Open [Settings → Pages](https://github.com/ibrhmyi/cutglance/settings/pages). Under **Build and deployment**, select **Deploy from a branch**, then **main**, **/docs**, **Save**. Wait for the Pages build to finish.
+2. If the sample is offline, open [Settings → Pages](https://github.com/ibrhmyi/cutglance/settings/pages). Under **Build and deployment**, select **Deploy from a branch**, then **main**, **/docs**, **Save**. Wait for the Pages build to finish.
 3. Open the sample URL below in a private window. Check **Open the sample report** and play the cut.
 
 ## Owner checklist

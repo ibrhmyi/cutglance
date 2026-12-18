@@ -39,7 +39,7 @@ Both gates passed. Each demo got its four result anchors plus a setup pick. The 
 - The installable skill writes a self-contained offline review, Markdown notes and a captioned H.264 edit. A clip requires a supported pick. Review changes affect in-browser playback. The MP4 uses the initial selections.
 - The local skills 1.11.0 installer found one skill and installed for Codex and Cursor in .agents/skills with a Claude Code symlink. Ran the installed scripts on the three synthetic recordings with the blind reviewers' notes. Cuts measured 45.00, 44.77 and 45.00 seconds. The B cut retained sound.
 - The review host was Devin with GPT-6.3 Astra (Preview) selected. Session metadata confirms the choice of mode. Runtime routing is not independently visible. No execution in Codex, Claude Code or Cursor. Their installer paths were checked locally.
-- Seven unittest cases pass locally, including FFmpeg integration. A GitHub Actions workflow is included. Remote CI, the public install source and Pages are pending publication because GitHub denied repository creation.
+- Seven unittest cases pass locally, including FFmpeg integration. The [Local review workflow](https://github.com/ibrhmyi/cutglance/actions/workflows/test.yml) runs the same suite on pushes and pull requests.
 
 ## Blind self-review
 
