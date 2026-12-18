@@ -12,7 +12,9 @@ Choose your agent in the installer. Open a fresh agent session in that directory
 
 > Review my demo video ./launch.mp4
 
-[Open the sample report](https://ibrhmyi.github.io/cutglance/report.html) · [See how we tested it](REPORT.md)
+[Watch the 44-second cut](https://github.com/ibrhmyi/cutglance/raw/main/launch/cut.mp4) · [See how we tested it](REPORT.md)
+
+To try the interactive review offline, right-click [the sample report](https://github.com/ibrhmyi/cutglance/raw/refs/heads/main/docs/report.html?download=1), choose **Save link as**, and open the saved `report.html` in your browser. The recording is embedded.
 
 ## What you get
 
@@ -34,7 +36,7 @@ Processing uses the filesystem where the agent runs. For on-device privacy use a
 - Use a seekable video of at least half a second. The first five minutes are analyzed and available in the report. Use separate folders for recordings to avoid output name collisions. Outputs require a writable filesystem supporting hard links.
 - The scanner tries the first embedded text subtitle track. For speech recognition, optionally set CUTGLANCE_WHISPER_MODEL to a local model file if whisper-cli from whisper.cpp is already on PATH. Otherwise the review proceeds without a transcript. A loud mix is a clue about masking. The skill cannot isolate the voice.
 - Sampling at two frames per second before selection can miss quick clicks and tiny changes. Legibility depends on preview size. Evidence checks use text heuristics and cannot verify the truth of a visual claim. Short footage or close picks shorten the edit. Cuts can interrupt speech and crops can hide context. Check before sharing.
-- Tested in Devin with GPT-6.3 Astra (Preview). The installer was exercised locally for Codex, Claude Code and Cursor. Agent execution in those three hosts remains unverified.
+- Tested in Devin with GPT-6.3 Astra (Preview). The public installer was verified for Codex, Claude Code and Cursor. Agent execution in those three hosts remains unverified.
 
 ## Development
 

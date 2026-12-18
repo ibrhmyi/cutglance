@@ -8,6 +8,8 @@ Schedule by **Thursday, December 17 at 11:59 PM Pacific**. Allow time for extern
 2. If the sample is offline, open [Settings → Pages](https://github.com/ibrhmyi/cutglance/settings/pages). Under **Build and deployment**, select **Deploy from a branch**, then **main**, **/docs**, **Save**. Wait for the Pages build to finish.
 3. Open the sample URL below in a private window. Check **Open the sample report** and play the cut.
 
+If Pages is still offline at submission time, use the public repository as the product URL and omit the optional demo URL. The README includes the offline report download.
+
 ## Owner checklist
 
 1. **Try it in Codex (about five minutes).** The blind runs used Devin with GPT-6.3 Astra. Codex itself is untested. In a fresh project folder with a short demo named launch.mp4, Python 3.9+, FFmpeg, ffprobe and Node 22.22+, run the install line below and choose Codex. Start Codex with GPT-6.3 Astra and paste the prompt. Open report.html, jump to a note and check notes.md and cut.mp4 beside your source.
